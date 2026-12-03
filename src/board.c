@@ -25,13 +25,20 @@ LOG_MODULE_REGISTER(split_power_mgmt, CONFIG_ZMK_LOG_LEVEL);
 #define SLEEP1_CONN_INTERVAL (CONFIG_ZMK_SPLIT_BLE_PREF_INT*2)
 #define SLEEP2_CONN_INTERVAL (CONFIG_ZMK_SPLIT_BLE_PREF_INT*4)
 #define SLEEP3_CONN_INTERVAL (CONFIG_ZMK_SPLIT_BLE_PREF_INT*8)
-#define CONN_LATENCY CONFIG_ZMK_SPLIT_BLE_PREF_LATENCY
-#define SLEEP1_CONN_LATENCY ((CONFIG_ZMK_SPLIT_BLE_PREF_LATENCY+1)/2)
-#define SLEEP2_CONN_LATENCY ((CONFIG_ZMK_SPLIT_BLE_PREF_LATENCY+3)/4)  
-#define SLEEP3_CONN_LATENCY ((CONFIG_ZMK_SPLIT_BLE_PREF_LATENCY+7)/8) 
+// 接続直後はCONFIG_ZMK_SPLIT_BLE_PREF_LATENCY（split-central.confで低く設定）のまま
+// GATTディスカバリ等の初期設定を速く終わらせ、INITIAL_PARAMS_MS後に以下の通常値へ切り替える。
+// 通常値はPREF_LATENCYから切り離し、ZMK標準の30を基準に固定する（ペリフェラルの電池持ちを維持するため）
+#define INITIAL_PARAMS_MS 3000
+#define PARAM_UPDATE_RETRY_MS 1000
+#define NORMAL_CONN_LATENCY 30
+#define CONN_LATENCY NORMAL_CONN_LATENCY
+#define SLEEP1_CONN_LATENCY ((NORMAL_CONN_LATENCY+1)/2)
+#define SLEEP2_CONN_LATENCY ((NORMAL_CONN_LATENCY+3)/4)
+#define SLEEP3_CONN_LATENCY ((NORMAL_CONN_LATENCY+7)/8)
 #define SUPERVISION_TIMEOUT CONFIG_ZMK_SPLIT_BLE_PREF_TIMEOUT
 
 enum power_mode {
+    POWER_MODE_INITIAL,  // 接続直後（低レイテンシの初期パラメータのまま）
     POWER_MODE_ACTIVE,
     POWER_MODE_SLEEP1,
     POWER_MODE_SLEEP2,
@@ -136,6 +143,8 @@ static void power_mode_transition(struct k_work *work) {
         param.latency = SLEEP3_CONN_LATENCY;
         mode_name = "sleep3";
         break;
+    default:
+        return;
     }
     
     param.timeout = SUPERVISION_TIMEOUT;
@@ -168,6 +177,8 @@ static void power_mode_transition(struct k_work *work) {
         }
     } else {
         LOG_WRN("Failed to update connection parameters for %s mode: %d", mode_name, err);
+        // 他の接続手続き中などで失敗した場合に初期パラメータのまま残らないよう再試行する
+        k_work_schedule(&power_mode_work, K_MSEC(PARAM_UPDATE_RETRY_MS));
     }
 }
 
@@ -175,8 +186,14 @@ static void power_mode_transition(struct k_work *work) {
 static void reset_idle_timer(void) {
     LOG_DBG("Activity detected - resetting idle timer");
     last_activity_time = k_uptime_get();
+
+    // 接続直後の初期設定中は、予約済みの通常値への切り替えに任せる
+    if (current_mode == POWER_MODE_INITIAL) {
+        return;
+    }
+
     k_work_cancel_delayable(&power_mode_work);
-    
+
     if (current_mode != POWER_MODE_ACTIVE) {
         // Return to active mode immediately
         power_mode_transition(&power_mode_work.work);
@@ -214,9 +231,10 @@ static void power_mgmt_bt_conn_connected_cb(struct bt_conn *conn, uint8_t err) {
         bt_conn_unref(split_conn);
     }
     split_conn = bt_conn_ref(conn);
-    
+
     last_activity_time = k_uptime_get();
-    k_work_schedule(&power_mode_work, K_MSEC(SLEEP1_TIMEOUT_MS));
+    current_mode = POWER_MODE_INITIAL;
+    k_work_schedule(&power_mode_work, K_MSEC(INITIAL_PARAMS_MS));
 }
 
 static void power_mgmt_bt_conn_disconnected_cb(struct bt_conn *conn, uint8_t reason) {
