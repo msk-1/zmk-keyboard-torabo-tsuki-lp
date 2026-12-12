@@ -6,7 +6,7 @@
 - キーマップ: config/keymap.keymap
 - 物理配列: トラボ付き OM の格子配列（17mm ピッチ、ずらし・回転なし）。grid_layout() に書く
   キーマップの 44 か所は 左 5・5・6・6、右 5・5・6・6（右の最下段の内側から 3〜5 列目はトラックボール）
-- 出力: keymap.svg（全レイヤー）、layer-<n>.svg（レイヤーごと）、index.html
+- 出力: layer-<n>.svg（レイヤーごと）、index.html（style.css は手で書く）
 """
 
 import html
@@ -289,7 +289,6 @@ def main():
     allsvg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W+2*PAD:.0f}" height="{TH:.0f}" '
               f'viewBox="0 0 {W+2*PAD:.0f} {TH:.0f}">{STYLE}<rect width="100%" height="100%" fill="#fff"/>'
               + "\n".join(groups) + "</svg>")
-    open(os.path.join(OUT, "keymap.svg"), "w", encoding="utf-8").write(allsvg)
     write_index(layers, combos, round(W + 2 * PAD), round(H + 2 * PAD))
     print(f"keys {len(keys)}, layers {len(layers)}, combos {len(combos)} -> {OUT}")
 
@@ -341,19 +340,18 @@ def write_index(layers, combos, iw, ih):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>トラボ付き OM キーマップ</title>
+<title>torabo-tsuki OM キーマップ</title>
 <link rel="stylesheet" href="style.css?v={v}">
 </head>
 <body>
 <header class="site-head">
   <div class="wrap">
-    <h1>トラボ付き OM <span>キーマップ</span></h1>
+    <h1>torabo-tsuki OM <span>キーマップ</span></h1>
     <nav class="tabs" aria-label="レイヤー">{tabs}</nav>
   </div>
 </header>
 
 <main class="wrap">
-  <p class="lead">ZMK の <code>config/keymap.keymap</code> から生成した、いまのキーマップ。キーの位置はトラボ付き OM の格子配列（左 22 キー・右 19 キー＋トラックボール）。</p>
 
   <section class="info">
     <div class="box">
@@ -371,26 +369,12 @@ def write_index(layers, combos, iw, ih):
       <h2>コンボ</h2>
       <table class="combos"><thead><tr><th>同時に押すキー</th><th>入力</th></tr></thead><tbody>{combo_rows}</tbody></table>
     </div>
-    <div class="box wide">
-      <h2>補足</h2>
-      <ul class="notes">
-        <li>Z の長押しは Shift。タップした直後にもう一度長押しすると Z をリピートする（F の長押しの Ctrl と合わせて Ctrl+Z を連打できる）</li>
-        <li>「電池」キーは電池残量を LED の点滅回数（1〜5 回）で知らせる</li>
-        <li>GUI キーは Cmd、LANG1・LANG2 は かな・英数 と書いている（Mac の表記）</li>
-      </ul>
-    </div>
   </section>
 
-  <h2 class="section-title">レイヤー</h2>
+  <h2 class="section-title">各レイヤー</h2>
   {"".join(cards)}
 </main>
 
-<footer class="site-foot">
-  <div class="wrap">
-    <p>生成元: <a href="https://github.com/msk-1/zmk-keyboard-torabo-tsuki-lp/blob/main/config/keymap.keymap">config/keymap.keymap</a>（コミット {esc(commit)}、{esc(date)}）</p>
-    <p>全レイヤーを 1 枚で: <a href="keymap.png?v={v}">PNG</a> ・ <a href="keymap.svg?v={v}">SVG</a></p>
-  </div>
-</footer>
 </body>
 </html>
 '''

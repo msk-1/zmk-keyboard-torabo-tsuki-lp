@@ -4,19 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>トラボ付き OM キーマップ</title>
+<title>torabo-tsuki OM キーマップ</title>
 <link rel="stylesheet" href="style.css?v=f53408a">
 </head>
 <body>
 <header class="site-head">
   <div class="wrap">
-    <h1>トラボ付き OM <span>キーマップ</span></h1>
+    <h1>torabo-tsuki OM <span>キーマップ</span></h1>
     <nav class="tabs" aria-label="レイヤー"><a href="#layer-0"><span class="num">0</span>基本</a><a href="#layer-1"><span class="num">1</span>ARROW</a><a href="#layer-2"><span class="num">2</span>SYMBOL</a><a href="#layer-3"><span class="num">3</span>NUM</a><a href="#layer-4"><span class="num">4</span>MOUSE</a><a href="#layer-5"><span class="num">5</span>SCROLL</a><a href="#layer-6"><span class="num">6</span>BT</a><a href="#layer-7"><span class="num">7</span>ALT</a></nav>
   </div>
 </header>
 
 <main class="wrap">
-  <p class="lead">ZMK の <code>config/keymap.keymap</code> から生成した、いまのキーマップ。キーの位置はトラボ付き OM の格子配列（左 22 キー・右 19 キー＋トラックボール）。</p>
 
   <section class="info">
     <div class="box">
@@ -34,17 +33,9 @@
       <h2>コンボ</h2>
       <table class="combos"><thead><tr><th>同時に押すキー</th><th>入力</th></tr></thead><tbody><tr><td>D + F</td><td>Tab</td></tr><tr><td>J + K</td><td>=</td></tr><tr><td>U + I</td><td>`</td></tr><tr><td>M + ,</td><td>\</td></tr><tr><td>P + -</td><td>配列切替 ON</td></tr><tr><td>- + /</td><td>配列切替 OFF</td></tr></tbody></table>
     </div>
-    <div class="box wide">
-      <h2>補足</h2>
-      <ul class="notes">
-        <li>Z の長押しは Shift。タップした直後にもう一度長押しすると Z をリピートする（F の長押しの Ctrl と合わせて Ctrl+Z を連打できる）</li>
-        <li>「電池」キーは電池残量を LED の点滅回数（1〜5 回）で知らせる</li>
-        <li>GUI キーは Cmd、LANG1・LANG2 は かな・英数 と書いている（Mac の表記）</li>
-      </ul>
-    </div>
   </section>
 
-  <h2 class="section-title">レイヤー</h2>
+  <h2 class="section-title">各レイヤー</h2>
   <section class="layer" id="layer-0">
   <header class="layer-head">
     <span class="badge">0</span>
@@ -96,11 +87,5 @@
 </section>
 </main>
 
-<footer class="site-foot">
-  <div class="wrap">
-    <p>生成元: <a href="https://github.com/msk-1/zmk-keyboard-torabo-tsuki-lp/blob/main/config/keymap.keymap">config/keymap.keymap</a>（コミット f53408a、2026-12-05）</p>
-    <p>全レイヤーを 1 枚で: <a href="keymap.png?v=f53408a">PNG</a> ・ <a href="keymap.svg?v=f53408a">SVG</a></p>
-  </div>
-</footer>
 </body>
 </html>
