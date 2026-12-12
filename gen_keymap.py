@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""torabo-tsuki LP の ZMK キーマップをキー配列どおりの SVG にする（外部ライブラリなし）。
+"""トラボ付き OM（torabo-tsuki OM）の ZMK キーマップをキー配列どおりの SVG にする（外部ライブラリなし）。
 
     python3 gen_keymap.py <zmk-keyboard-torabo-tsuki-lp のディレクトリ> <出力ディレクトリ>
 
 - キーマップ: config/keymap.keymap
-- 物理配列: boards/shields/torabo_tsuki_lp/torabo_tsuki_lp_layouts.dtsi の physical_layout_s（44 キー）
+- 物理配列: トラボ付き OM の格子配列（17mm ピッチ、ずらし・回転なし）。grid_layout() に書く
+  キーマップの 44 か所は 左 5・5・6・6、右 5・5・6・6（右の最下段の内側から 3〜5 列目はトラックボール）
 - 出力: keymap.svg（全レイヤー）、layer-<n>.svg（レイヤーごと）、index.html
 """
 
@@ -69,6 +70,24 @@ def keyname(code):
 def strip_comments(s):
     s = re.sub(r"/\*.*?\*/", "", s, flags=re.S)
     return re.sub(r"//[^\n]*", "", s)
+
+
+GAP_U = 2.4  # 左右のあいだ（キーの幅を 1 とする）
+
+
+def grid_layout():
+    """トラボ付き OM のキーの位置（キーマップの順）。左は列 0 = 小指側、右は列 0 = 内側"""
+    keys = []
+
+    def k(x, y):
+        keys.append(dict(w=100, h=100, x=x * 100, y=y * 100, rot=0.0, rx=0, ry=0))
+
+    for row, n in enumerate((5, 5, 6, 6)):
+        for c in range(n):
+            k(c, row)
+        for c in range(6 - n, 6):
+            k(6 + GAP_U + c, row)
+    return keys
 
 
 def parse_layout():
@@ -216,10 +235,12 @@ def layer_svg_group(keys, binds, held, ox, oy, title, combos=None):
     cs = [key_center(keys[i]) for i in BALL_POS]
     bx = (sum(c[0] for c in cs) / len(cs) - x0) * U
     by = (sum(c[1] for c in cs) / len(cs) - y0) * U
-    out.append(f'<circle cx="{bx:.1f}" cy="{by:.1f}" r="{0.62*100*U:.1f}" fill="#c0392b" stroke="#7f1d1d"/>')
-    out.append(f'<text x="{bx:.1f}" y="{by+4:.1f}" font-size="9" fill="#fff" text-anchor="middle">トラックボール</text>')
+    out.append(f'<circle cx="{bx:.1f}" cy="{by:.1f}" r="{0.47*100*U:.1f}" fill="#c0392b" stroke="#7f1d1d"/>')
+    out.append(f'<text x="{bx:.1f}" y="{by+4:.1f}" font-size="8" fill="#fff" text-anchor="middle">ボール</text>')
     # コンボ（2 キーの中間に札を置く）
     for name, bind, pos in combos or []:
+        if bind[0].startswith("tog_ls"):
+            continue
         cs = [key_center(keys[p]) for p in pos]
         mx = (sum(c[0] for c in cs) / len(cs) - x0) * U
         my = (sum(c[1] for c in cs) / len(cs) - y0) * U
@@ -241,7 +262,7 @@ text { font-family: -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN",
 
 
 def main():
-    keys = parse_layout()
+    keys = grid_layout()
     layers, combos = parse_keymap()
     for name, binds in layers:
         assert len(binds) == len(keys), (name, len(binds), len(keys))

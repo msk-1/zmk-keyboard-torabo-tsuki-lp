@@ -3,21 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>torabo-tsuki LP キーマップ</title>
+<title>トラボ付き OM キーマップ</title>
 <style>
-body { font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; color: #111827; line-height: 1.7; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: #fff; overflow-wrap: anywhere; font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; color: #111827; line-height: 1.7; }
 h1 { font-size: 1.6rem; margin-bottom: .2rem; }
 .meta { color: #6b7280; font-size: .9rem; }
-img { width: 100%; height: auto; border: 1px solid #e5e7eb; border-radius: 8px; margin: 8px 0 28px; }
-table { border-collapse: collapse; margin: 8px 0 24px; }
+img { display: block; width: 100%; max-width: 100%; height: auto; border: 1px solid #e5e7eb; border-radius: 8px; margin: 8px 0 28px; }
+table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin: 8px 0 24px; }
 td, th { border: 1px solid #e5e7eb; padding: 4px 10px; text-align: left; }
-.chip { display: inline-block; padding: 0 8px; border-radius: 6px; border: 1px solid #9ca3af; font-size: .85rem; }
-nav a { margin-right: 10px; }
+.chip { display: inline-block; white-space: nowrap; line-height: 1.3; text-align: center; padding: 0 8px; border-radius: 6px; border: 1px solid #9ca3af; font-size: .85rem; }
+nav { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-bottom: 8px; }
+code { font-size: .85em; background: #f3f4f6; padding: 0 4px; border-radius: 4px; }
+@media (max-width: 600px) { body { padding: 16px 12px 48px; } h1 { font-size: 1.3rem; } }
 </style>
 </head>
 <body>
-<h1>torabo-tsuki LP キーマップ</h1>
-<p class="meta">ZMK の <code>config/keymap.keymap</code>（コミット f53408a、2026-12-05）から生成。キーの位置は <code>physical_layout_s</code>（44 キー）。</p>
+<h1>トラボ付き OM キーマップ</h1>
+<p class="meta">ZMK の <code>config/keymap.keymap</code>（コミット f53408a、2026-12-05）から生成。キーの位置はトラボ付き OM の格子配列（左 22 キー・右 19 キー＋トラックボール）。</p>
 
 <h2>凡例</h2>
 <table>
@@ -35,7 +39,7 @@ nav a { margin-right: 10px; }
 <li>英数キーの長押しは Alt を押したまま ALT_LAYER に入る（Alt+Tab のウィンドウ切り替え用）</li>
 <li>MOUSE レイヤーはトラックボールを動かすと自動で入る。P を長押しすると SCROLL レイヤーになり、ボールでスクロールする</li>
 <li>「電池」キーは電池残量を LED の点滅回数（1〜5 回）で知らせる</li>
-<li>コンボ P+- で配列切替 ON、-+/ で OFF</li>
+<li>コンボ（図には描いていないもの）: P と - の同時押しで配列切替 ON、- と / の同時押しで OFF</li>
 </ul>
 
 <h2>全レイヤー</h2>
