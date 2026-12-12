@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="848" height="348" viewBox="0 0 848 348"><style>
+text { font-family: -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Segoe UI", sans-serif; }
+.lt { font-size: 17px; font-weight: 700; fill: #111827; }
+</style><rect width="100%" height="100%" fill="#fff"/><g transform="translate(18.0,44.0)">
+<text x="0" y="-10" class="lt">2: SYMBOL（記号）</text>
+<g>
+<rect x="2.0" y="35.6" width="52.0" height="52.0" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+<text x="28.0" y="66.9" font-size="15.0" fill="#1f2937" text-anchor="middle" font-weight="600">!</text>
+</g>
+<g>
+<rect x="58.0" y="16.0" width="52.0" height="52.0" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+<text x="84.0" y="47.3" font-size="15.0" fill="#1f2937" text-anchor="middle" font-weight="600">@</text>
+</g>
+<g>
+<rect x="114.0" y="2.0" width="52.0" height="52.0" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+<text x="140.0" y="33.2" font-size="15.0" fill="#1f2937" text-anchor="middle" font-weight="600">#</text>
+</g>
+<g>
+<rect x="170.0" y="9.3" width="52.0" height="52.0" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+<text x="196.0" y="40.5" font-size="15.0" fill="#1f2937" text-anchor="middle" font-weight="600">$</text>
+</g>
+<g>
+<rect x="226.0" y="16.0" width="52.0" height="52.0" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+<text x="252.0" y="47.3" font-size="15.0" fill="#1f2937" text-anchor="middle" font-weight="600">%</text>
+</g>
+<g>
+<rect x="534.0" y="16.0" width="52.0" height="52.0" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+<text x="560.0" y="47.3" font-size="15.0" fill="#1f2937" text-anchor="middle" font-weight="600">^</text>
+</g>
+<g>
+<rect x="590.0" y="9.3" width="52.0" height="52.0" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+<text x="616.0" y="40.5" font-size="15.0" fill="#1f2937" text-anchor="middle" font-weight="600">&amp;</text>
+</g>
+<g>
+<rect x="646.0" y="2.0" width="52.0" height="52.0" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+<text x="672.0" y="33.2" font-size="15.0" fill="#1f2937" text-anchor="middle" font-weight="600">*</text>
+</g>
+<g>
+<rect x="702.0" y="16.0" width="52.0" height="52.0" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+<text x="728.0" y="47.3" font-size="15.0" fill="#1f2937" text-anchor="middle" font-weight="600">=</text>
+</g>
+<g>
+<rect x="758.0" y="35.6" width="52.0" height="52.0" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+<text x="784.0" y="66.9" font-size="15.0" fill="#1f2937" text-anchor="middle" font-weight="600">\</text>
+</g>
+<g>
+<rect x="2.0" y="91.6" width="52.0" height="52.0" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+<text x="28.0" y="122.9" font-size="15.0" fill="#1f2937" text-anchor="middle" font-weight="600">Esc</text>
+</g>
+<g>
+<rect x="58.0" y="72.0" width="52.0" height="52.0" rx="6" fill="#f9fafb" stroke="#d1d5db"/>
+</g>
+<g>
+<rect x="114.0" y="58.0" width="52.0" height="52.0" rx="6" fill="#f9fafb" stroke="#d1d5db"/>
+</g>
+<g>
+<rect x="170.0" y="65.3" width="52.0" height="52.0" rx="6" fill="#f9fafb" stroke="#d1d5db"/>
+</g>
+<g>
+<rect x="226.0" y="72.0" width="52.0" height="52.0" rx="6" fill="#f9fafb" stroke="#d1d5db"/>
+</g>
+<g>
+<rect x="534.0" y="72.0" width="52.0" height="52.0" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+<text x="560.0" y="103.2" font-size="15.0" fill="#1f2937" text-anchor="middle" font-weight="600">;</text>
+</g>
+<g>
+<rect x="590.0" y="65.3" width="52.0" height="52.0" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+<text x="616.0" y="96.5" font-size="15.0" fill="#1f2937" text-anchor="middle" font-weight="600">(</text>
+</g>
+<g>
+<rect x="646.0" y="58.0" width="52.0" height="52.0" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+<text x="672.0" y="89.3" font-size="15.0" fill="#1f2937" text-anchor="middle" font-weight="600">)</text>
+</g>
+<g>
+<rect x="702.0" y="72.0" width="52.0" height="52.0" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+<text x="728.0" y="103.2" font-size="15.0" fill="#1f2937" text-anchor="middle" font-weight="600">[</text>
+</g>
+<g>
+<rect x="758.0" y="91.6" width="52.0" height="52.0" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+<text x="784.0" y="122.9" font-size="15.0" fill="#1f2937" text-anchor="middle" font-weight="600">]</text>
+</g>
+<g>
+<rect x="2.0" y="147.6" width="52.0" height="52.0" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+<text x="28.0" y="178.9" font-size="15.0" fill="#1f2937" text-anchor="middle" font-weight="600">Shift</text>
+</g>
+<g>
+<rect x="58.0" y="128.0" width="52.0" height="52.0" rx="6" fill="#f9fafb" stroke="#d1d5db"/>
+</g>
+<g>
+<rect x="114.0" y="114.0" width="52.0" height="52.0" rx="6" fill="#f9fafb" stroke="#d1d5db"/>
+</g>
+<g>
+<rect x="170.0" y="121.3" width="52.0" height="52.0" rx="6" fill="#f9fafb" stroke="#d1d5db"/>
+</g>
+<g>
+<rect x="226.0" y="128.0" width="52.0" height="52.0" rx="6" fill="#f9fafb" stroke="#d1d5db"/>
+</g>
+<g>
+<rect x="282.0" y="136.4" width="52.0" height="52.0" rx="6" fill="#f9fafb" stroke="#d1d5db"/>
+</g>
+<g>
+<rect x="478.0" y="136.4" width="52.0" height="52.0" rx="6" fill="#f9fafb" stroke="#d1d5db"/>
+</g>
+<g>
+<rect x="534.0" y="128.0" width="52.0" height="52.0" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+<text x="560.0" y="159.3" font-size="15.0" fill="#1f2937" text-anchor="middle" font-weight="600">&#x27;</text>
+</g>
+<g>
+<rect x="590.0" y="121.3" width="52.0" height="52.0" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+<text x="616.0" y="152.5" font-size="15.0" fill="#1f2937" text-anchor="middle" font-weight="600">{</text>
+</g>
+<g>
+<rect x="646.0" y="114.0" width="52.0" height="52.0" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+<text x="672.0" y="145.3" font-size="15.0" fill="#1f2937" text-anchor="middle" font-weight="600">}</text>
+</g>
+<g>
+<rect x="702.0" y="128.0" width="52.0" height="52.0" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+<text x="728.0" y="159.3" font-size="15.0" fill="#1f2937" text-anchor="middle" font-weight="600">&lt;</text>
+</g>
+<g>
+<rect x="758.0" y="147.6" width="52.0" height="52.0" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+<text x="784.0" y="178.9" font-size="15.0" fill="#1f2937" text-anchor="middle" font-weight="600">&gt;</text>
+</g>
+<g>
+<rect x="2.0" y="203.6" width="52.0" height="52.0" rx="6" fill="#f9fafb" stroke="#d1d5db"/>
+</g>
+<g>
+<rect x="58.0" y="184.0" width="52.0" height="52.0" rx="6" fill="#f9fafb" stroke="#d1d5db"/>
+</g>
+<g>
+<rect x="114.0" y="170.0" width="52.0" height="52.0" rx="6" fill="#f9fafb" stroke="#d1d5db"/>
+</g>
+<g>
+<rect x="178.4" y="198.0" width="52.0" height="52.0" rx="6" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="204.4" y="229.3" font-size="15.0" fill="#c0c4cc" text-anchor="middle" font-weight="600">▽</text>
+</g>
+<g transform="rotate(10.0 235.2 252.0)">
+<rect x="237.2" y="198.0" width="52.0" height="52.0" rx="6" fill="#1f2937" stroke="#9ca3af"/>
+<text x="263.2" y="227.2" font-size="9.2" fill="#ffffff" text-anchor="middle" font-weight="600">押している</text>
+</g>
+<g transform="rotate(20.0 294.0 263.2)">
+<rect x="294.3" y="209.8" width="52.0" height="52.0" rx="6" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="320.3" y="241.0" font-size="15.0" fill="#c0c4cc" text-anchor="middle" font-weight="600">▽</text>
+</g>
+<g transform="rotate(-20.0 518.0 263.2)">
+<rect x="465.7" y="209.8" width="52.0" height="52.0" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+<text x="491.7" y="241.0" font-size="15.0" fill="#1f2937" text-anchor="middle" font-weight="600">Del</text>
+</g>
+<g transform="rotate(-10.0 576.8 252.0)">
+<rect x="522.8" y="198.0" width="52.0" height="52.0" rx="6" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="548.8" y="229.3" font-size="15.0" fill="#c0c4cc" text-anchor="middle" font-weight="600">▽</text>
+</g>
+<g>
+<rect x="758.0" y="203.6" width="52.0" height="52.0" rx="6" fill="#f9fafb" stroke="#d1d5db"/>
+</g>
+<circle cx="669.2" cy="210.0" r="34.7" fill="#c0392b" stroke="#7f1d1d"/>
+<text x="669.2" y="214.0" font-size="9" fill="#fff" text-anchor="middle">トラックボール</text>
+</g></svg>

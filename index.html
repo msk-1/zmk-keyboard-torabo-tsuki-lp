@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>torabo-tsuki LP キーマップ</title>
+<style>
+body { font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; color: #111827; line-height: 1.7; }
+h1 { font-size: 1.6rem; margin-bottom: .2rem; }
+.meta { color: #6b7280; font-size: .9rem; }
+img { width: 100%; height: auto; border: 1px solid #e5e7eb; border-radius: 8px; margin: 8px 0 28px; }
+table { border-collapse: collapse; margin: 8px 0 24px; }
+td, th { border: 1px solid #e5e7eb; padding: 4px 10px; text-align: left; }
+.chip { display: inline-block; padding: 0 8px; border-radius: 6px; border: 1px solid #9ca3af; font-size: .85rem; }
+nav a { margin-right: 10px; }
+</style>
+</head>
+<body>
+<h1>torabo-tsuki LP キーマップ</h1>
+<p class="meta">ZMK の <code>config/keymap.keymap</code>（コミット f53408a、2026-12-05）から生成。キーの位置は <code>physical_layout_s</code>（44 キー）。</p>
+
+<h2>凡例</h2>
+<table>
+<tr><th>見た目</th><th>意味</th></tr>
+<tr><td><span class="chip">A<br><small>Ctrl</small></span></td><td>大きい字はタップ、下の小さい字は長押し</td></tr>
+<tr><td><span class="chip" style="background:#e0ecff;color:#1e3a8a">Space<br><small>▸SYMBOL</small></span></td><td>長押しでレイヤーを切り替える（▸ の先がレイヤー名）</td></tr>
+<tr><td><span class="chip" style="background:#1f2937;color:#fff">押している</span></td><td>そのレイヤーに入るために押さえているキー</td></tr>
+<tr><td><span class="chip" style="background:#f3f4f6;color:#9ca3af">▽</span></td><td>下のレイヤーと同じ（透過）</td></tr>
+<tr><td><span class="chip" style="background:#16a34a;color:#fff;border:none">Tab</span></td><td>コンボ（両側の 2 キーを同時に押す）</td></tr>
+</table>
+
+<h2>補足</h2>
+<ul>
+<li>Z の長押し Shift は「連打可」: タップした直後にもう一度長押しすると Z をリピートする（F の長押し Ctrl と合わせて Ctrl+Z を連打できる）</li>
+<li>英数キーの長押しは Alt を押したまま ALT_LAYER に入る（Alt+Tab のウィンドウ切り替え用）</li>
+<li>MOUSE レイヤーはトラックボールを動かすと自動で入る。P を長押しすると SCROLL レイヤーになり、ボールでスクロールする</li>
+<li>「電池」キーは電池残量を LED の点滅回数（1〜5 回）で知らせる</li>
+<li>コンボ P+- で配列切替 ON、-+/ で OFF</li>
+</ul>
+
+<h2>全レイヤー</h2>
+<p><a href="keymap.png">PNG で開く</a> ・ <a href="keymap.svg">SVG で開く</a></p>
+<nav>
+<a href="#l0">0 基本</a><a href="#l1">1 ARROW_FN</a><a href="#l2">2 SYMBOL</a><a href="#l3">3 NUM_FN</a><a href="#l4">4 MOUSE</a><a href="#l5">5 SCROLL</a><a href="#l6">6 BLUETOOTH</a><a href="#l7">7 ALT_LAYER</a>
+</nav>
+<img id="l0" src="layer-0.svg" alt="レイヤー 0">
+<img id="l1" src="layer-1.svg" alt="レイヤー 1">
+<img id="l2" src="layer-2.svg" alt="レイヤー 2">
+<img id="l3" src="layer-3.svg" alt="レイヤー 3">
+<img id="l4" src="layer-4.svg" alt="レイヤー 4">
+<img id="l5" src="layer-5.svg" alt="レイヤー 5">
+<img id="l6" src="layer-6.svg" alt="レイヤー 6">
+<img id="l7" src="layer-7.svg" alt="レイヤー 7">
+</body></html>
