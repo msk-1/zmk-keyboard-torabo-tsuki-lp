@@ -1,0 +1,202 @@
+/* トラボ付き OM キーマップ */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --plate: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --accent: #2563eb;
+  --accent-soft: #e0ecff;
+  --held: #1f2937;
+  --combo: #16a34a;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgb(15 23 42 / .06), 0 4px 16px rgb(15 23 42 / .06);
+  --font: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Segoe UI", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1115;
+    --surface: #181b21;
+    --plate: #f3f4f6;
+    --text: #e5e7eb;
+    --muted: #9ca3af;
+    --line: #2a2f38;
+    --accent: #7aa7ff;
+    --accent-soft: #1e2a44;
+    --held: #e5e7eb;
+    --shadow: none;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 120px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+a { color: var(--accent); text-underline-offset: 2px; }
+code { font-family: var(--mono); font-size: .88em; padding: .1em .4em; border-radius: 6px; background: var(--line); }
+img { display: block; max-width: 100%; height: auto; }
+
+.wrap { width: min(100% - 32px, 1000px); margin-inline: auto; }
+
+/* ヘッダー（スクロールしても上に残る） */
+.site-head {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: saturate(1.4) blur(10px);
+  -webkit-backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.site-head .wrap { padding-block: 14px 10px; }
+.site-head h1 { margin: 0 0 8px; font-size: 1.35rem; line-height: 1.3; letter-spacing: .02em; }
+.site-head h1 span { color: var(--muted); font-weight: 500; }
+
+.tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs a {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px 4px 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: .85rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color .15s, background .15s;
+}
+.tabs a:hover { border-color: var(--accent); background: var(--accent-soft); }
+.tabs .num {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+main { padding-block: 24px 48px; }
+.lead { margin: 0 0 20px; color: var(--muted); }
+
+h2 { font-size: 1.05rem; margin: 0 0 12px; }
+.section-title { font-size: 1.25rem; margin: 36px 0 14px; }
+
+/* 見方・コンボ・補足 */
+.info { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); }
+.box.wide { grid-column: 1 / -1; }
+
+.legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.legend li { display: flex; align-items: center; gap: 12px; font-size: .92rem; }
+
+.k {
+  flex: none;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-width: 64px;
+  height: 40px;
+  padding: 0 8px;
+  border: 1px solid #9ca3af;
+  border-radius: 7px;
+  background: #fff;
+  color: #1f2937;
+  font-size: .8rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+.k small { font-size: .62rem; font-weight: 400; color: #6b7280; }
+.k-layer { background: #e0ecff; color: #1e3a8a; }
+.k-layer small { color: #2563eb; }
+.k-held { background: #1f2937; color: #fff; border-color: #1f2937; }
+.k-trans { background: #f3f4f6; color: #c0c4cc; border-color: #d1d5db; }
+.k-special { background: #fff4d6; color: #7c4a03; }
+
+.pill {
+  flex: none;
+  min-width: 64px;
+  text-align: center;
+  padding: 1px 10px;
+  border-radius: 999px;
+  background: var(--combo);
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+.combos { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.combos th, .combos td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+.combos th { color: var(--muted); font-weight: 600; font-size: .8rem; }
+.combos tr:last-child td { border-bottom: 0; }
+
+.notes { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; font-size: .92rem; }
+
+/* レイヤーのカード */
+.layer {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+.layer-head { display: flex; align-items: flex-start; gap: 12px; padding: 16px 20px 12px; }
+.layer-head h3 { margin: 0; font-size: 1.05rem; line-height: 1.4; }
+.layer-head p { margin: 2px 0 0; color: var(--muted); font-size: .88rem; line-height: 1.6; }
+.badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+.plate { background: var(--plate); border-top: 1px solid var(--line); padding: 8px; }
+.plate img { width: 100%; }
+
+.site-foot { border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+.site-foot .wrap { padding-block: 20px 32px; }
+.site-foot p { margin: 4px 0; }
+
+@media (max-width: 720px) {
+  body { font-size: 15px; }
+  .info { grid-template-columns: 1fr; }
+  .box { padding: 16px; }
+  .layer-head { padding: 14px 14px 10px; }
+  .plate { padding: 4px; }
+  .site-head h1 { font-size: 1.15rem; }
+}
+
+@media print {
+  .site-head { position: static; backdrop-filter: none; }
+  .tabs { display: none; }
+  .layer { break-inside: avoid; box-shadow: none; }
+}

@@ -1,8 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="842" height="290" viewBox="0 0 842 290"><style>
+<svg xmlns="http://www.w3.org/2000/svg" width="842" height="260" viewBox="0 0 842 260"><style>
 text { font-family: -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Segoe UI", sans-serif; }
 .lt { font-size: 17px; font-weight: 700; fill: #111827; }
-</style><rect width="100%" height="100%" fill="#fff"/><g transform="translate(18.0,44.0)">
-<text x="0" y="-10" class="lt">7: ALT_LAYER（Alt を押したまま）</text>
+</style><g transform="translate(18.0,18.0)">
 <g>
 <rect x="2.0" y="2.0" width="52.0" height="52.0" rx="6" fill="#f3f4f6" stroke="#d1d5db"/>
 <text x="28.0" y="33.2" font-size="15.0" fill="#c0c4cc" text-anchor="middle" font-weight="600">▽</text>

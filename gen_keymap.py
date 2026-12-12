@@ -200,7 +200,8 @@ def key_center(k):
 
 def layer_svg_group(keys, binds, held, ox, oy, title, combos=None):
     out = [f'<g transform="translate({ox:.1f},{oy:.1f})">']
-    out.append(f'<text x="0" y="-10" class="lt">{esc(title)}</text>')
+    if title:
+        out.append(f'<text x="0" y="-10" class="lt">{esc(title)}</text>')
     x0, y0, _, _ = bounds(keys)
     for i, (k, b) in enumerate(zip(keys, binds)):
         if i in BALL_POS:
@@ -278,9 +279,9 @@ def main():
     gap = 54
     for n, (name, binds) in enumerate(layers):
         title = LAYER_TITLE.get(name, f"{n}: {name}")
-        g = layer_svg_group(keys, binds, held.get(n, set()), PAD, PAD + 26, title, combos if n == 0 else None)
-        one = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W+2*PAD:.0f}" height="{H+2*PAD+30:.0f}" '
-               f'viewBox="0 0 {W+2*PAD:.0f} {H+2*PAD+30:.0f}">{STYLE}<rect width="100%" height="100%" fill="#fff"/>{g}</svg>')
+        g = layer_svg_group(keys, binds, held.get(n, set()), PAD, PAD, "", combos if n == 0 else None)
+        one = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W+2*PAD:.0f}" height="{H+2*PAD:.0f}" '
+               f'viewBox="0 0 {W+2*PAD:.0f} {H+2*PAD:.0f}">{STYLE}{g}</svg>')
         open(os.path.join(OUT, f"layer-{n}.svg"), "w", encoding="utf-8").write(one)
         groups.append(layer_svg_group(keys, binds, held.get(n, set()), PAD, PAD + 26 + n * (H + gap), title,
                                       combos if n == 0 else None))
@@ -289,7 +290,111 @@ def main():
               f'viewBox="0 0 {W+2*PAD:.0f} {TH:.0f}">{STYLE}<rect width="100%" height="100%" fill="#fff"/>'
               + "\n".join(groups) + "</svg>")
     open(os.path.join(OUT, "keymap.svg"), "w", encoding="utf-8").write(allsvg)
+    write_index(layers, combos, round(W + 2 * PAD), round(H + 2 * PAD))
     print(f"keys {len(keys)}, layers {len(layers)}, combos {len(combos)} -> {OUT}")
+
+
+LAYER_NOTE = {
+    "default_layer": "普段の入力。長押しのあるキーは、タップと長押しで役割が変わる",
+    "ARROW_FN": "- を長押しして入る",
+    "SYMBOL": "Space を長押しして入る",
+    "NUM_FN": "Enter を長押しして入る",
+    "MOUSE": "トラックボールを動かすと自動で入り、止めると戻る",
+    "SCROLL": "P を長押しして入る。この間はボールでスクロールする",
+    "BLUETOOTH": "Esc を長押しして入る。接続先の切り替えと書き込みモード",
+    "ALT_LAYER": "英数を長押しして入る。Alt を押したままになるので、Tab でウィンドウを切り替えられる",
+}
+
+
+def git_info():
+    import subprocess
+    try:
+        c = subprocess.check_output(["git", "-C", REPO, "rev-parse", "--short", "HEAD"], text=True).strip()
+        d = subprocess.check_output(["git", "-C", REPO, "log", "-1", "--format=%cd", "--date=format:%Y-%m-%d"],
+                                    text=True).strip()
+        return c, d
+    except Exception:
+        return "?", "?"
+
+
+def write_index(layers, combos, iw, ih):
+    commit, date = git_info()
+    v = commit
+    tabs = "".join(f'<a href="#layer-{n}"><span class="num">{n}</span>{esc(LAYER_SHORT[n])}</a>'
+                   for n in range(len(layers)))
+    cards = []
+    for n, (name, _) in enumerate(layers):
+        t = LAYER_TITLE.get(name, f"{n}: {name}").split(": ", 1)[-1]
+        cards.append(f'''<section class="layer" id="layer-{n}">
+  <header class="layer-head">
+    <span class="badge">{n}</span>
+    <div><h3>{esc(t)}</h3><p>{esc(LAYER_NOTE.get(name, ""))}</p></div>
+  </header>
+  <div class="plate"><img src="layer-{n}.svg?v={v}" alt="レイヤー {n}: {esc(t)}" loading="lazy" width="{iw}" height="{ih}"></div>
+</section>''')
+    combo_rows = "".join(
+        f"<tr><td>{' + '.join(esc(label(layers[0][1][p])[0] or '?') for p in pos)}</td><td>{esc(label(bind)[0])}</td></tr>"
+        for _, bind, pos in combos)
+    page = f'''<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>トラボ付き OM キーマップ</title>
+<link rel="stylesheet" href="style.css?v={v}">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <h1>トラボ付き OM <span>キーマップ</span></h1>
+    <nav class="tabs" aria-label="レイヤー">{tabs}</nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="lead">ZMK の <code>config/keymap.keymap</code> から生成した、いまのキーマップ。キーの位置はトラボ付き OM の格子配列（左 22 キー・右 19 キー＋トラックボール）。</p>
+
+  <section class="info">
+    <div class="box">
+      <h2>見方</h2>
+      <ul class="legend">
+        <li><span class="k">A<small>Ctrl</small></span>大きい字はタップ、下の小さい字は長押し</li>
+        <li><span class="k k-layer">Space<small>▸SYMBOL</small></span>長押しでレイヤーを切り替える</li>
+        <li><span class="k k-held">押している</span>そのレイヤーに入るために押さえているキー</li>
+        <li><span class="k k-trans">▽</span>下のレイヤーと同じ（透過）</li>
+        <li><span class="k k-special">電池</span>キー入力以外の機能</li>
+        <li><span class="pill">Tab</span>コンボ（両側の 2 キーを同時に押す）</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h2>コンボ</h2>
+      <table class="combos"><thead><tr><th>同時に押すキー</th><th>入力</th></tr></thead><tbody>{combo_rows}</tbody></table>
+    </div>
+    <div class="box wide">
+      <h2>補足</h2>
+      <ul class="notes">
+        <li>Z の長押しは Shift。タップした直後にもう一度長押しすると Z をリピートする（F の長押しの Ctrl と合わせて Ctrl+Z を連打できる）</li>
+        <li>「電池」キーは電池残量を LED の点滅回数（1〜5 回）で知らせる</li>
+        <li>GUI キーは Cmd、LANG1・LANG2 は かな・英数 と書いている（Mac の表記）</li>
+      </ul>
+    </div>
+  </section>
+
+  <h2 class="section-title">レイヤー</h2>
+  {"".join(cards)}
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>生成元: <a href="https://github.com/msk-1/zmk-keyboard-torabo-tsuki-lp/blob/main/config/keymap.keymap">config/keymap.keymap</a>（コミット {esc(commit)}、{esc(date)}）</p>
+    <p>全レイヤーを 1 枚で: <a href="keymap.png?v={v}">PNG</a> ・ <a href="keymap.svg?v={v}">SVG</a></p>
+  </div>
+</footer>
+</body>
+</html>
+'''
+    open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(page)
 
 
 if __name__ == "__main__":
