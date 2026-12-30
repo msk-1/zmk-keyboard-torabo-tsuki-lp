@@ -31,6 +31,10 @@ manifest:
     - name: zmk-feature-non-lipo-battery-management
       remote: sekigon-gonnoc
       revision: main
+    # 左手の高分解能ダイヤル
+    - name: zmk-driver-hires-dial
+      remote: sekigon-gonnoc
+      revision: 353a21964a2f6df1de128ca6e71ec63518729ab7
     # オートマウスレイヤー（閾値対応、roBaと同じ）
     - name: zmk-input-processor-temp-layer-threshold
       remote: yamaryu211
